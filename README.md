@@ -38,17 +38,16 @@ AAVIRA uses a refined visual identity inspired by understated luxury.
 - Featured collection
 - Brand story section
 - Shopping cart item counter
-- Add-to-cart interaction
+- Persistent shopping bag with quantity controls and subtotal
 - Wishlist interaction
-- Basic product search
-- Newsletter form interaction
+- Live product search
+- Newsletter form validation and preview message
 - Responsive desktop and mobile layouts
 
 ### Planned Features
 
 - Product detail pages
-- Product filtering and sorting
-- Shopping cart drawer
+- Product sorting and category filters
 - Product sizes and color selection
 - Customer accounts
 - Guest checkout
@@ -67,12 +66,7 @@ AAVIRA uses a refined visual identity inspired by understated luxury.
 - CSS3
 - JavaScript (Vanilla)
 
-**Planned full-stack architecture:**
-
-- React
-- Node.js
-- Express.js
-- MongoDB
+The project currently stays framework-free while the frontend is being learned and developed. A backend and any future framework choices will be considered later.
 
 ## Project Structure
 
@@ -82,7 +76,10 @@ aavira/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+├── AGENTS.md
+├── .editorconfig
+└── .gitignore
 ```
 
 ## Getting Started
@@ -128,7 +125,8 @@ Our design priorities:
 - [x] Basic JavaScript interactions
 - [ ] Improve product photography
 - [ ] Build product detail pages
-- [ ] Develop shopping cart experience
+- [x] Develop frontend shopping bag preview
+- [ ] Connect cart to checkout
 - [ ] Build backend and database
 - [ ] Integrate payment gateway
 - [ ] Implement order management
