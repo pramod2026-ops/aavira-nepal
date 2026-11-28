@@ -1,142 +1,131 @@
 # AAVIRA — Elegance, Every Day.
 
-AAVIRA is a modern women's fashion e-commerce website focused on affordable premium fashion, timeless elegance, and a simple online shopping experience.
+AAVIRA is an affordable premium women's fashion brand in development. This repository contains the first version of its storefront. The long-term goal is a reliable online shop that the owner can operate for real customers, from product updates and inventory through orders, fulfilment, and customer support.
 
-The brand brings together contemporary style, everyday comfort, and accessible pricing for modern women.
+> **Current status:** The website is a frontend prototype, not a production store. Its shopping bag is saved in the current browser. Checkout, payments, inventory management, customer accounts, newsletter delivery, and order fulfilment are not connected to real services.
 
-## About the Brand
+## Brand
 
-- **Brand:** AAVIRA
-- **Tagline:** Elegance, Every Day.
 - **Audience:** Modern women aged 20–35
-- **Positioning:** Affordable Premium
-- **Design Direction:** Editorial, Minimalist, Elegant
-- **First Collection:** The Everyday Edit
+- **Positioning:** Affordable premium fashion
+- **First collection:** The Everyday Edit
+- **Design direction:** Editorial, elegant, minimal, modern, and mobile-first
 
-## Brand Identity
+### Visual identity
 
-AAVIRA uses a refined visual identity inspired by understated luxury.
+| Element | Brand choice |
+| --- | --- |
+| Ivory | `#F1EAE0` |
+| Deep Espresso | `#29251F` |
+| Warm Taupe | `#A68B70` |
+| Muted Champagne | `#B49A67` |
+| Headings | Playfair Display |
+| Body text | DM Sans |
 
-| Element         | Choice                    |
-| --------------- | ------------------------- |
-| Primary Color   | Ivory `#F1EAE0`           |
-| Secondary Color | Deep Espresso `#29251F`   |
-| Accent Color    | Warm Taupe `#A68B70`      |
-| Highlight Color | Muted Champagne `#B49A67` |
-| Heading Font    | Playfair Display          |
-| Body Font       | DM Sans                   |
+Keep this identity consistent. Ask before changing the brand palette or typography.
 
-## Website Features
+## What the current prototype includes
 
-### Current Frontend
+- Responsive editorial homepage with category, collection, story, and product sections.
+- Mobile navigation, live product search, and wishlist selection.
+- A shopping bag preview with quantity controls, subtotal, and browser-local persistence.
+- A newsletter form that validates the email field and explains that sign-up is not connected.
+- Responsive layouts for desktop and mobile screens.
 
-- Editorial-style homepage
-- Responsive navigation
-- Hero section and brand introduction
-- Shop-by-category section
-- New arrivals and product cards
-- Featured collection
-- Brand story section
-- Shopping cart item counter
-- Persistent shopping bag with quantity controls and subtotal
-- Wishlist interaction
-- Live product search
-- Newsletter form validation and preview message
-- Responsive desktop and mobile layouts
+The current interactions demonstrate the intended experience. They do not create real orders or send customer information to AAVIRA.
 
-### Planned Features
-
-- Product detail pages
-- Product sorting and category filters
-- Product sizes and color selection
-- Customer accounts
-- Guest checkout
-- Secure payment integration
-- Order management
-- Inventory management
-- Admin dashboard
-- Backend API
-- Database integration
-
-## Technology Stack
-
-**Current frontend:**
+## Technology today
 
 - HTML5
 - CSS3
-- JavaScript (Vanilla)
+- Vanilla JavaScript
 
-The project currently stays framework-free while the frontend is being learned and developed. A backend and any future framework choices will be considered later.
+The project stays framework-free while the frontend is being learned and developed. No production platform, backend, database, or payment provider has been selected. Choose those only after confirming the business's sales market, delivery coverage, provider availability, budget, and operating needs. Do not assume a market based on the repository name.
 
-## Project Structure
+## Project structure
 
 ```text
-aavira/
-│
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-├── AGENTS.md
-├── .editorconfig
-└── .gitignore
+aavira-nepal/
+├── index.html       # Storefront markup and content
+├── style.css        # Brand styles and responsive layouts
+├── script.js        # Frontend interactions
+├── README.md        # Project overview and roadmap
+├── AGENTS.md        # Development guidance and staged business roadmap
+├── .editorconfig    # Shared editor formatting rules
+└── .gitignore       # Files Git should leave untracked
 ```
 
-## Getting Started
+## Run the prototype
 
-### 1. Clone the repository
+Clone the repository and open `index.html` in a modern browser. For a more convenient development workflow, open the project folder in Visual Studio Code and use the Live Server extension if it is already installed.
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/pramod2026-ops/aavira-nepal.git
+cd aavira-nepal
 ```
 
-### 2. Open the project folder
+No package installation or build step is required for the current static frontend.
 
-```bash
-cd aavira
-```
+## Roadmap to a real clothing business
 
-### 3. Run the website
+The work is planned in stages. The stages help keep the storefront useful while ensuring that real orders are not accepted before the business and operations are ready.
 
-Open `index.html` in your browser.
+### Stage 1 — Define the business and customer offer
 
-For development, use the Live Server extension in Visual Studio Code.
+Confirm the first sales market, currency, dispatch location, delivery areas, launch budget, initial collection, product details, pricing, sizes, stock, customer support, shipping, and return approach. Avoid inventing product or policy information.
 
-## Design Philosophy
+**Milestone:** The first catalogue and customer offer are specific enough to implement accurately.
 
-AAVIRA aims to make online shopping feel like browsing a modern fashion editorial while keeping the shopping experience simple and convenient.
+### Stage 2 — Build and review the storefront
 
-Our design priorities:
+Improve product browsing, product detail pages, size and color selection, size guidance, search, mobile layouts, accessibility, and properly licensed product photography. Test realistic journeys on phones and desktop browsers.
 
-- Clean and elegant layouts
-- High-quality fashion imagery
-- Clear product presentation
-- Easy navigation
-- Mobile-first responsiveness
-- Consistent brand identity
-- Simple and intuitive shopping experience
+**Milestone:** A customer can understand each product, price, available option, and next action before buying.
 
-## Project Roadmap
+### Stage 3 — Choose the commerce architecture
 
-- [x] Brand identity direction
-- [x] Website structure
-- [x] Homepage HTML
-- [x] Responsive CSS
-- [x] Basic JavaScript interactions
-- [ ] Improve product photography
-- [ ] Build product detail pages
-- [x] Develop frontend shopping bag preview
-- [ ] Connect cart to checkout
-- [ ] Build backend and database
-- [ ] Integrate payment gateway
-- [ ] Implement order management
-- [ ] Prepare for launch
+Compare a hosted commerce platform with a custom application using confirmed market and provider availability, cost, workload, and the owner's needs. A managed platform may reduce the operational and security burden for a first launch. Keep the current vanilla frontend until the owner approves a platform or framework change.
 
-## Project Status
+**Milestone:** The owner understands and approves the platform, expected costs, provider dependencies, and maintenance needs.
 
-**In Development**
+### Stage 4 — Add catalogue, inventory, and administration
 
-AAVIRA is currently in the frontend development stage. Features and architecture will evolve as the project progresses.
+Create reliable product and variant data for sizes, colors, prices, images, and stock. Provide a protected way to manage products and orders without editing website source files. Prevent unavailable items from being sold, including when multiple customers order at the same time.
+
+**Milestone:** The owner can safely maintain real catalogue and inventory information through the chosen workflow.
+
+### Stage 5 — Connect checkout, payment, and fulfilment
+
+Use a payment provider that supports the confirmed business location and customer markets. Handle payment confirmation on the trusted platform or server, and never store card details or expose secret keys in frontend code. Add accurate delivery costs, order confirmations, fulfilment status, shipping updates, cancellations, returns, and refunds.
+
+**Milestone:** End-to-end test orders and payment failure, cancellation, and refund cases work without processing live customer payments.
+
+### Stage 6 — Verify and launch
+
+Prepare the domain, HTTPS, backups, access controls, monitoring, and recovery plan. Test product options, stock, cart, checkout, notifications, fulfilment, accessibility, and mobile performance. Publish accurate contact, privacy, terms, shipping, and returns information based on the actual markets and current requirements. Launch in a controlled way and monitor customer experience and operations.
+
+**Milestone:** The owner can receive, fulfil, support, refund, and reconcile real orders, and all critical customer journeys have been tested in the production setup.
+
+### Stage 7 — Operate and improve
+
+Review sales, inventory, delivery, returns, customer questions, and site issues regularly. Use customer feedback to improve product information, photography, sizing guidance, merchandising, and usability. Maintain the platform, backups, access controls, and business policies.
+
+**Milestone:** A repeatable operating routine is in place, with improvements guided by real customer and business needs.
+
+For implementation details and the project-specific working rules, see [AGENTS.md](AGENTS.md).
+
+## Development checks
+
+There is currently no automated test suite or build system. After changing the storefront, open it in a browser and check the relevant customer journey at desktop and mobile widths. For production features, test the complete flow against the real connected services in a safe staging environment before launch.
+
+## Safety and business decisions
+
+- Do not put passwords, API keys, payment credentials, or other secrets in frontend code.
+- Ask before installing dependencies, adding backend services, or integrating payments.
+- Verify current provider availability, costs, and applicable requirements when making those decisions; do not claim legal or payment readiness without evidence.
+- A browser-local cart or frontend-only interaction is a prototype, not an order system.
+- Do not claim the website is ready for real orders until checkout, stock, payment, fulfilment, customer support, and recovery workflows have been implemented and tested.
+- Do not commit or push changes unless the owner asks.
 
 ---
 
