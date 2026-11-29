@@ -22,6 +22,35 @@ if (menuToggle && navigation) {
 }
 
 const products = [...document.querySelectorAll(".product-card")];
+const productGrid = document.querySelector(".product-grid");
+const productSort = document.querySelector("#product-sort");
+
+function sortProducts() {
+  if (!productGrid || !productSort) return;
+
+  const sortedProducts = [...products];
+  const sortOrder = productSort.value;
+
+  if (sortOrder === "price-low" || sortOrder === "price-high") {
+    const direction = sortOrder === "price-low" ? 1 : -1;
+    sortedProducts.sort((firstProduct, secondProduct) => {
+      const firstPrice = Number(firstProduct.querySelector(".add-to-cart")?.dataset.price);
+      const secondPrice = Number(secondProduct.querySelector(".add-to-cart")?.dataset.price);
+      return (firstPrice - secondPrice) * direction;
+    });
+  } else if (sortOrder === "name") {
+    sortedProducts.sort((firstProduct, secondProduct) => {
+      const firstName = firstProduct.querySelector(".product-details h3")?.textContent.trim() || "";
+      const secondName = secondProduct.querySelector(".product-details h3")?.textContent.trim() || "";
+      return firstName.localeCompare(secondName);
+    });
+  }
+
+  productGrid.append(...sortedProducts);
+}
+
+productSort?.addEventListener("change", sortProducts);
+
 const addToCartButtons = document.querySelectorAll(".add-to-cart:not(:disabled)");
 const cartButton = document.querySelector(".cart-button");
 const cartCount = document.querySelector(".cart-count");
@@ -147,33 +176,86 @@ const searchDialog = document.querySelector(".search-dialog");
 const searchButton = document.querySelector(".search-button");
 const searchInput = document.querySelector("#product-search");
 const searchMessage = document.querySelector(".search-message");
+const categoryLinks = document.querySelectorAll("[data-category-filter]");
+const productFilterMessage = document.querySelector(".product-filter-message");
+const productEmptyState = document.querySelector(".product-empty-state");
+const clearProductFilterButton = document.querySelector(".clear-product-filter");
+const categoryNames = {
+  all: "all categories",
+  tops: "Tops & T-shirts and Shirts & Blouses",
+  bottoms: "Trousers",
+  dresses: "Dresses",
+};
+let activeCategory = "all";
 
-function filterProducts() {
+function applyProductFilters() {
   const term = searchInput?.value.trim().toLocaleLowerCase() || "";
   let visibleCount = 0;
+
   products.forEach((product) => {
-    const matches = product.textContent.toLocaleLowerCase().includes(term);
-    product.hidden = !matches;
-    if (matches) visibleCount += 1;
+    const matchesSearch = product.textContent.toLocaleLowerCase().includes(term);
+    const productCategories = (product.dataset.categories || "").split(/\s+/);
+    const matchesCategory = activeCategory === "all" || productCategories.includes(activeCategory);
+    product.hidden = !(matchesSearch && matchesCategory);
+    if (!product.hidden) visibleCount += 1;
   });
+
   if (searchMessage) {
     searchMessage.textContent = term && visibleCount === 0
-      ? "No pieces match that search. Try another name or color."
+      ? "No products match your search and selected category. Try changing or clearing a filter."
       : term
         ? `${visibleCount} ${visibleCount === 1 ? "piece" : "pieces"} found in the collection.`
         : "Search by product name, color, or style.";
   }
+
+  if (productFilterMessage) {
+    productFilterMessage.textContent = activeCategory === "all"
+      ? `Showing ${visibleCount} of ${products.length} products.`
+      : `Showing ${visibleCount} ${visibleCount === 1 ? "product" : "products"} in ${categoryNames[activeCategory] || "this category"}.`;
+  }
+
+  if (productEmptyState) {
+    productEmptyState.hidden = visibleCount > 0;
+    const emptyMessage = productEmptyState.querySelector("p");
+    if (emptyMessage) {
+      emptyMessage.textContent = term
+        ? "No products match your search and selected category."
+        : `No products are listed in ${categoryNames[activeCategory] || "this category"} yet.`;
+    }
+  }
 }
+
+function selectCategory(category, selectedLink) {
+  activeCategory = category;
+  categoryLinks.forEach((link) => {
+    if (link === selectedLink) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+  applyProductFilters();
+}
+
+categoryLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    selectCategory(link.dataset.categoryFilter || "all", link);
+  });
+});
+
+clearProductFilterButton?.addEventListener("click", () => {
+  if (searchInput) searchInput.value = "";
+  selectCategory("all", null);
+});
+
+applyProductFilters();
 
 searchButton?.addEventListener("click", () => {
   searchDialog?.showModal();
   searchInput?.focus();
 });
-searchInput?.addEventListener("input", filterProducts);
+searchInput?.addEventListener("input", applyProductFilters);
 document.querySelector(".search-close")?.addEventListener("click", () => searchDialog?.close());
 searchDialog?.addEventListener("close", () => {
   if (searchInput) searchInput.value = "";
-  filterProducts();
+  applyProductFilters();
 });
 
 cartButton?.addEventListener("click", () => cartDialog?.showModal());
