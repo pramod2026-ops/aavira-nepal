@@ -2,7 +2,7 @@
 
 AAVIRA is an affordable premium women's fashion brand in development. This repository contains the first version of its storefront. The long-term goal is a reliable online shop that the owner can operate for real customers, from product updates and inventory through orders, fulfilment, and customer support.
 
-> **Current status:** The website remains a frontend prototype, not a production store. Its shopping bag is saved in the current browser. A Supabase development project URL and publishable key are configured in the browser, and the client scaffold has been verified in a headless browser. An initial database/RLS migration is prepared in `supabase/migrations/`, but it has **not** been applied to the hosted project. No product queries, checkout, payments, inventory workflow, customer accounts, newsletter delivery, or order fulfilment are connected yet.
+> **Current status:** This is a frontend prototype built with HTML, CSS, and vanilla JavaScript. Its shopping bag is saved only in the current browser. There is no database or backend, and checkout, payments, inventory management, customer accounts, newsletter delivery, and order fulfilment are not connected. It is not ready to accept real orders.
 
 ## Brand
 
@@ -31,7 +31,6 @@ Keep this identity consistent. Ask before changing the brand palette or typograp
 - A shopping bag preview with quantity controls, subtotal, and browser-local persistence.
 - A newsletter form that validates the email field and explains that sign-up is not connected.
 - Responsive layouts for desktop and mobile screens.
-- A Supabase browser client scaffold using the official JavaScript SDK from a pinned CDN URL. It is initialized from public project settings and is not yet used by the storefront interactions.
 
 The current interactions demonstrate the intended experience. They do not create real orders or send customer information to AAVIRA.
 
@@ -40,12 +39,7 @@ The current interactions demonstrate the intended experience. They do not create
 - HTML5
 - CSS3
 - Vanilla JavaScript
-- Supabase PostgreSQL, Auth, Storage, and Edge Functions are the approved backend direction.
-- The current Supabase JavaScript SDK is loaded from a pinned CDN URL; there is no npm package or build step.
-
-The approved storefront remains HTML/CSS/vanilla JavaScript. Do not introduce React, Next.js, Express, or another framework/backend without separate approval. The development project is configured in `supabase-config.js` with its public project URL and publishable key. Those values are visible to browser users by design; never put a service-role/secret key, database password, or payment credential in frontend code.
-
-The database migration is only prepared locally. It must be reviewed and applied to the development Supabase project through an authorized migration workflow before the schema or RLS policies can be considered active. No production project has been configured.
+This project intentionally stays with plain HTML, CSS, and vanilla JavaScript while the developer learns those technologies. There are no frameworks, package dependencies, database connections, or backend services in this branch. Any future commerce architecture is a separate decision for a later stage.
 
 ## Project structure
 
@@ -54,11 +48,6 @@ aavira-nepal/
 ├── index.html       # Storefront markup and content
 ├── style.css        # Brand styles and responsive layouts
 ├── script.js        # Frontend interactions
-├── supabase-client.js # Shared browser client initialization
-├── supabase-config.js # Public development project settings only
-├── supabase/
-│   └── migrations/
-│       └── 20261129000000_initial_store_schema.sql # Initial schema and RLS policies; not yet applied
 ├── README.md        # Project overview and roadmap
 ├── AGENTS.md        # Development guidance and staged business roadmap
 ├── .editorconfig    # Shared editor formatting rules
@@ -74,24 +63,22 @@ git clone https://github.com/pramod2026-ops/aavira-nepal.git
 cd aavira-nepal
 ```
 
-No package installation or build step is required for the current static frontend. The Supabase SDK is loaded from jsDelivr, so using the configured client requires an internet connection.
+No package installation or build step is required. Google Fonts and product photography currently load from external URLs, so those assets need an internet connection.
 
 ## Development history and current state
 
 - **2026-11-28:** The repository history records the initial project, the storefront build, browser-local bag/search interactions, and project roadmap documentation.
-- **2026-11-29:** The storefront gained category filtering, product sorting, filter feedback/empty states, and focus styling. The Supabase browser scaffold was added and configured for the development project; headless-browser verification confirmed the SDK loaded and the client initialized.
-- **2026-11-29:** An initial SQL migration was prepared for products, variants, images, inventory, orders, order items, payment records, shipments, admin allow-listing, and RLS. It has not been applied to Supabase. There are no active tables or policies verified in the hosted project.
+- **2026-11-29:** The storefront gained category filtering, product sorting, filter feedback/empty states, and focus styling.
+- **2026-12-06:** A learning branch was created to keep this project frontend-only. The Supabase browser scaffold and unapplied migration were removed from this branch; no backend is configured.
 
-### Follow this order next
+### Suggested next frontend steps
 
-1. Review and apply the migration to the development project through an authorized Supabase workflow. Add the owner to the admin allow-list only after creating the Auth user; then test anonymous and administrator access.
-2. Add the approved product catalogue and real image assets to the database/storage after confirming product details, prices, variants, stock, and photography rights.
-3. Connect the existing vanilla storefront to published catalogue data; build product details and size/color selection without trusting browser prices or stock.
-4. Implement protected admin sign-in and product/inventory/order management. Keep customer/order/payment/shipping records inaccessible to anonymous users.
-5. Implement guest checkout through an Edge Function that validates prices and stock server-side. Start with COD and manually verified payments; add gateway or courier APIs only after merchant/provider approval and test access.
-6. Test full order and recovery flows in development/staging, configure production separately, and launch only after customer policies, support, fulfilment, backups, and security have been verified.
+1. Confirm real product names, descriptions, sizes, colors, materials, prices, stock, and photography rights before presenting the catalogue as an actual offer.
+2. Add a product detail view and size guidance using only confirmed information.
+3. Improve keyboard and mobile accessibility for the menu, search dialog, bag dialog, and form feedback.
+4. Practice organizing product information and rendering it with vanilla JavaScript while keeping HTML, CSS, and JavaScript understandable.
 
-The current migration does not provide guest order submission, an admin UI, Auth configuration, Storage buckets/policies, or Edge Functions. Do not describe those features as working until implemented and tested.
+These steps improve the prototype. They do not add real stock management or order processing.
 
 ## Roadmap to a real clothing business
 
@@ -109,9 +96,9 @@ Improve product browsing, product detail pages, size and color selection, size g
 
 **Milestone:** A customer can understand each product, price, available option, and next action before buying.
 
-### Stage 3 — Choose the commerce architecture
+### Stage 3 — Learn and decide on commerce architecture later
 
-Compare a hosted commerce platform with a custom application using confirmed market and provider availability, cost, workload, and the owner's needs. A managed platform may reduce the operational and security burden for a first launch. Keep the current vanilla frontend until the owner approves a platform or framework change.
+Keep building the current storefront with HTML, CSS, and vanilla JavaScript while learning. When the business is ready to accept orders, compare hosted commerce platforms with custom options using confirmed markets, provider availability, cost, workload, and the owner's needs. Do not add a backend or framework in this learning stage.
 
 **Milestone:** The owner understands and approves the platform, expected costs, provider dependencies, and maintenance needs.
 

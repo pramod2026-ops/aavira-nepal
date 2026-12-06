@@ -134,7 +134,7 @@ Help build AAVIRA into a polished, reliable, accessible fashion ecommerce busine
 
 ## 10. Real Business Roadmap
 
-This repository is currently a static frontend prototype with a configured Supabase development client scaffold. The initial database/RLS migration is prepared locally but has not been applied to the hosted project. The owner's goal is to turn AAVIRA into a real clothing business website, not to stop at a visual demo. Treat this roadmap as the staged direction for future work. Keep progress incremental, explain decisions in beginner-friendly language, and do not claim the store is ready to accept real orders until the launch requirements below have been addressed.
+This repository is intentionally a static frontend prototype using only HTML, CSS, and vanilla JavaScript. There is no backend or database in this learning branch. The owner's long-term goal is to build a real clothing business website, but continue with frontend learning and prototyping until the owner explicitly chooses to explore commerce architecture. Do not claim the store is ready to accept real orders.
 
 The stages are a guide, not permission to select providers or make business decisions on the owner's behalf. Continue with independent frontend work when business details are unknown. Before a decision depends on them, establish the sales market, dispatch location, delivery coverage, payment methods, budget, and the owner's preference for a hosted commerce platform versus custom software. Research current provider availability, prices, and applicable requirements when those decisions are being made. Do not assume Nepal or another market solely from the repository name.
 
@@ -158,13 +158,12 @@ The stages are a guide, not permission to select providers or make business deci
 
 **Ready to move on when:** customers can browse a representative catalogue and understand each product, price, size, stock status, and next action.
 
-### Stage 3 — Choose the commerce architecture
+### Stage 3 — Learn first, decide on commerce architecture later
 
-- **Approved:** preserve the current HTML/CSS/vanilla JavaScript storefront and use Supabase PostgreSQL, Auth, Storage, and Edge Functions for backend capabilities.
-- Do not introduce React, Next.js, Express, or another framework/backend without separate approval. The current Supabase SDK uses a pinned CDN script and does not require an npm build process.
-- Do not ask the owner to re-approve the already selected Supabase architecture. Explain costs and tradeoffs and ask before adding other paid services, frameworks, or providers.
-- Keep development and production Supabase projects/configuration separate. Never place secret/service-role keys, database passwords, or payment credentials in browser code.
-- The configured development project has not yet had the prepared migration applied; verify live schema and RLS status rather than assuming the local SQL is active.
+- Keep the learning branch limited to HTML, CSS, and vanilla JavaScript.
+- Do not add a backend, framework, database, or provider integration in this stage.
+- When the owner is ready to consider real commerce operations, compare hosted platforms and custom options using confirmed business needs, provider availability, costs, and maintenance requirements.
+- Ask before adding paid services, frameworks, or providers. Never put secrets or payment credentials in browser code.
 
 **Ready to move on when:** the owner has approved an architecture and understands its expected cost, provider dependencies, maintenance needs, and limitations.
 
@@ -210,24 +209,11 @@ The stages are a guide, not permission to select providers or make business deci
 
 Production checkout, accounts, email marketing, payments, inventory, and order management must never be described as working until each feature is connected to its real service and tested appropriately. A frontend-only interaction or browser-local cart is a prototype, not an order system.
 
-## 11. Development history and current implementation state
+## 11. Current implementation and next learning steps
 
-- **2026-11-28:** Git history records the initial project, storefront build, browser-local bag/search interactions, and production roadmap documentation.
-- **2026-11-29:** The storefront received category filtering, product sorting, empty/result messaging, and focus styling. A Supabase browser client/config scaffold was added and configured for the development project. Headless-browser verification confirmed SDK loading and client initialization.
-- **2026-11-29:** An initial schema/RLS migration was prepared at `supabase/migrations/20261129000000_initial_store_schema.sql`. It has not been applied to the hosted Supabase project. No active database tables, RLS policies, Auth setup, Storage bucket, or Edge Function has been verified.
+- The site is a static frontend. Its bag is stored in the current browser and does not create an order.
+- The current catalogue is sample content; confirm real product details and image rights before publishing it as a real offer.
+- Continue with product detail and size guidance, then improve keyboard/mobile accessibility and learn how to keep data and UI code organized.
+- Keep README.md aligned with the files and features actually present.
 
-The existing README contains the project structure and the current ordered implementation plan. Keep it aligned with the actual hosted state whenever work advances; a local migration file is not evidence that it has been deployed.
-
-## 12. Next implementation direction
-
-Proceed in dependency order:
-
-1. Review and apply the initial migration to the development Supabase project through an authorized workflow. Create the owner Auth user and add only that user to the admin allow-list; test that anonymous users can read published catalogue data but cannot access inventory or customer/order records.
-2. Confirm and enter real product details, variants, NPR prices, stock, and properly licensed images. Configure Storage and its access policies before using it for uploads.
-3. Connect catalogue reads and product detail/variant selection to Supabase using the existing vanilla frontend. Treat all browser values as untrusted.
-4. Implement administrator sign-in and protected catalogue, inventory, and order management.
-5. Implement guest order creation in an Edge Function with server-side price/stock validation and atomic stock handling. Begin with COD and manually verified payments.
-6. Add customer notifications and manual courier/tracking records; integrate payment/courier providers only after approval, merchant onboarding, and test credentials.
-7. Test security, order success/failure, inventory, fulfilment, return/refund handling, responsive behavior, backups, and production deployment before accepting live orders.
-
-Do not put the Supabase secret/service-role key in frontend files. Do not allow anonymous direct inserts into orders. Edge Functions must validate every order and verify gateway payments server-side before marking an order paid.
+When the owner is ready to explore real order operations, first establish the sales market, dispatch location, delivery coverage, payment methods, budget, and preferred operating model. Research current providers and costs then; do not infer a market from the repository name.
